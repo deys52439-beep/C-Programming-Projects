@@ -1,52 +1,52 @@
 #include <stdio.h>
 
 int main() {
-    double amount, discountPercent = 0.0, taxPercent = 0.0;
-    double billAfterDiscount, finalBill;
-    int taxChoice;
+    float price, total = 0, discount = 0;
+    float finalBill;
+    int itemCount = 0;
+    float taxRate = 0.18;
+    float discountRate = 0;
 
-    printf("Enter purchase amount: ");
-    scanf("%lf", &amount);
+    printf("Enter your item (enter 0 to finish)\n");
 
-    if (amount < 0) {
-        printf("Invalid amount!\n");
-        return 1;
+    while (1) {
+        printf("Enter Price for item %d: ", itemCount + 1);
+        scanf("%f", &price);
+
+        if (price == 0) {
+            break;
+        }
+
+        total = total + price;
+        itemCount++;
     }
 
-    if (amount >= 2000) {
-        discountPercent = 20.0;
-    } else if (amount >= 1000) {
-        discountPercent = 10.0;
+    printf("Total items : %d\n", itemCount);
+    printf("Sub total : %.2f\n", total);
+
+    if (total >= 5000) {
+        discountRate = 0.30;
+        printf("Discount category 5000+\n");
+    } else if (total >= 3000) {
+        discountRate = 0.25;
+        printf("Discount category : 3000+\n");
+    } else if (total >= 2000) {
+        discountRate = 0.15;
+        printf("Discount category : 2000+\n");
     } else {
-        discountPercent = 0.0;
+        discountRate = 0.0;
+        printf("Discount category : No discount\n");
     }
 
-    billAfterDiscount = amount - (amount * discountPercent / 100.0);
+    discount = total * discountRate;
+    printf("Discount (%.0f%%) : %.2f\n", discountRate * 100, discount);
 
-    printf("Select tax option (1: 5%% Standard, 2: 0%% Essential): ");
-    scanf("%d", &taxChoice);
+    float taxedAmount = total - discount;
+    float tax = taxedAmount * taxRate;
+    printf("GST (%.0f%%) : %.2f\n", taxRate * 100, tax);
 
-    switch (taxChoice) {
-        case 1:
-            taxPercent = 5.0;
-            break;
-        case 2:
-            taxPercent = 0.0;
-            break;
-        default:
-            printf("Invalid choice, taking 0%% tax.\n");
-            taxPercent = 0.0;
-            break;
-    }
-
-    finalBill = billAfterDiscount + (billAfterDiscount * taxPercent / 100.0);
-
-    printf("Original Amount : %.2lf\n", amount);
-    printf("Discount (%.0f%%) : %.2lf\n", discountPercent, amount - billAfterDiscount);
-    printf("After Discount  : %.2lf\n", billAfterDiscount);
-    printf("Tax (%.0f%%)      : %.2lf\n", taxPercent, finalBill - billAfterDiscount);
-    printf("Final Bill      : %.2lf\n", finalBill);
-    printf("Delivery Status : %s\n", (finalBill >= 1500) ? "Free Delivery" : "Delivery Charge: 50");
+    finalBill = taxedAmount + tax;
+    printf("Final Bill : %.2f\n", finalBill);
 
     return 0;
 }
